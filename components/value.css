@@ -1,0 +1,27 @@
+/* 安くて評価が高い本 */
+.vlist { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; counter-reset: none; }
+.vrow { display: grid; grid-template-columns: 30px 56px 1fr; align-items: center; gap: 12px; padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--fg); }
+.vrow:hover { border-color: var(--accent); }
+.vnum { font-size: 15px; font-weight: 700; color: var(--muted); text-align: center; }
+.vcover { display: flex; align-items: center; justify-content: center; width: 56px; height: 76px; overflow: hidden; background: #0e0b11; border-radius: 4px; }
+.vcover img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.vcover .noimg { font-size: 9px; color: var(--muted); }
+.vbody { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.vtitle { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.vrow:hover .vtitle { color: var(--accent); }
+.vauthor { font-size: 12px; color: var(--muted); }
+.vmeta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.vprice { font-size: 14px; color: var(--fg); }
+.voff { color: var(--accent); font-size: 11px; }
+.vstar { color: var(--fg); }
+.vai { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; }
+.vnote { margin: 10px 0 0; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.vnote b { color: var(--fg); }
+.vcriteria { margin: 10px 0 0; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.vcriteria ol { margin: 6px 0 0; padding-left: 1.4em; }
+.vcriteria b { color: var(--fg); }
+@media (max-width: 480px) {
+  .vrow { grid-template-columns: 22px 48px 1fr; gap: 9px; padding: 9px 10px; }
+  .vcover { width: 48px; height: 66px; }
+  .vtitle { font-size: 13px; }
+}

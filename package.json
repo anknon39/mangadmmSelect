@@ -1,0 +1,19 @@
+{
+  "name": "mangadmm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build && node scripts/check-separation.mjs allages",
+    "posts": "node scripts/make-posts.mjs",
+    "og": "node scripts/make-og.mjs",
+    "check:separation": "node scripts/check-separation.mjs allages"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

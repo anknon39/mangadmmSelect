@@ -1,0 +1,77 @@
+{
+ "updatedAt": "2026-12-14T12:12:21.947Z",
+ "sample": true,
+ "source": "sample",
+ "books": [
+  {
+   "isbn": "sample1",
+   "title": "サンプル作品A",
+   "author": "作者A",
+   "publisher": "出版社A",
+   "price": 660,
+   "salesDate": "2026年12月1日",
+   "caption": "",
+   "image": "",
+   "storeUrl": "https://book.dmm.com/",
+   "store": "DMMブックス",
+   "reviewAverage": 4.2,
+   "reviewCount": 12,
+   "tags": [
+    "ファンタジー",
+    "冒険"
+   ],
+   "genres": [
+    "comic"
+   ],
+   "rank": {
+    "comic": 1
+   }
+  },
+  {
+   "isbn": "sample2",
+   "title": "サンプル作品B",
+   "author": "作者B",
+   "publisher": "出版社B",
+   "price": 660,
+   "salesDate": "2026年12月1日",
+   "caption": "",
+   "image": "",
+   "storeUrl": "https://book.dmm.com/",
+   "store": "DMMブックス",
+   "reviewAverage": 4.2,
+   "reviewCount": 12,
+   "tags": [
+    "ミステリー"
+   ],
+   "genres": [
+    "novel"
+   ],
+   "rank": {
+    "novel": 1
+   }
+  },
+  {
+   "isbn": "sample3",
+   "title": "サンプル作品C",
+   "author": "作者C",
+   "publisher": "出版社C",
+   "price": 660,
+   "salesDate": "2026年12月1日",
+   "caption": "",
+   "image": "",
+   "storeUrl": "https://book.dmm.com/",
+   "store": "DMMブックス",
+   "reviewAverage": 4.2,
+   "reviewCount": 12,
+   "tags": [
+    "自己啓発"
+   ],
+   "genres": [
+    "business"
+   ],
+   "rank": {
+    "business": 1
+   }
+  }
+ ]
+}
