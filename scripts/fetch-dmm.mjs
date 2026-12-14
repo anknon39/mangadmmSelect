@@ -1,9 +1,9 @@
 // DMM Webサービス API（商品情報API v3 / ItemList）から電子書籍の売れ筋を取得して JSON に保存する。
-// サイトA（全年齢・DMM.com）とサイトB（成人向け・FANZA）の両方で使う共通スクリプト。
+// DMM Webサービスから作品を取得する共通スクリプト。このサイトは全年齢（DMM.com）側。
 //
 //   node scripts/fetch-dmm.mjs --config config/site.mjs --out data/books.json
 //   node scripts/fetch-dmm.mjs --config adult-site/config/site.mjs --out adult-site/data/books.json
-//   node scripts/fetch-dmm.mjs --floors --site FANZA   … 使えるサービス／フロアの一覧を表示
+//   node scripts/fetch-dmm.mjs --floors --site DMM.com … 使えるサービス／フロアの一覧を表示
 //
 // 必要な環境変数：
 //   DMM_API_ID        … APIキー
@@ -148,7 +148,7 @@ try {
     try {
       const r = await call('ItemList', { site: dmm.site, service: dmm.genres[0].service, floor: dmm.genres[0].floor, cid, hits: '1' });
       const it = (r.items || [])[0];
-      if (!it) { console.log(`復活できず（FANZAに無い）: ${cid}`); continue; }
+      if (!it) { console.log(`復活できず（DMMに無い）: ${cid}`); continue; }
       previous.push({
         isbn: it.content_id,
         title: it.title,

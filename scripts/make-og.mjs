@@ -3,7 +3,7 @@
 //   npm run og
 //
 // content/posts/*.md を読んで public/og/<slug>.png を書き出す。
-// 表紙画像は使わない（記事の内容と関係なく、成人向け画像をカードに出さないため）。
+// 表紙画像は使わない（記事の内容と関係のない表紙をカードに出さないため）。
 // 文字だけの画像なので、著作権の心配なく使える。
 //
 // rsvg-convert が必要。Cloudflare のビルド環境には無いので、
@@ -104,7 +104,7 @@ function svg({ title, footer }) {
 
 function build(slug, data) {
   const title = data.title || slug;
-  const footer = data.ogFooter || 'FANZAブックス 売れ筋100作品のデータから';
+  const footer = data.ogFooter || 'DMMブックス 売れ筋のデータから';
   const svgPath = path.join(OUT, `${slug}.svg`);
   const pngPath = path.join(OUT, `${slug}.png`);
   fs.writeFileSync(svgPath, svg({ title, footer }));
@@ -130,5 +130,5 @@ if (fs.existsSync(POSTS)) {
 }
 
 // 記事以外のページ用の既定画像
-build('default', { title: site.name, ogFooter: '成人コミックの売れ筋をタグ別ランキングでまとめたガイド' });
+build('default', { title: site.name, ogFooter: 'コミック・文芸・ビジネス書の売れ筋をタグ別ランキングで' });
 console.log(`default.png も作成。記事ぶん ${n}件。`);
