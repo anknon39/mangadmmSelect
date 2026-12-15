@@ -83,23 +83,30 @@ const pick = (list) => (Array.isArray(list) ? list.map((x) => x.name).filter(Boo
 const books = new Map();
 
 for (const g of dmm.genres) {
-  const hits = Math.min(dmm.hitsPerGenre || 60, 100);
+  // APIは1回に最大100件しか返さない。それ以上ほしいときは offset でページを送る。
+  const target = dmm.hitsPerGenre || 60;
   try {
-    const r = await call('ItemList', {
-      site: dmm.site,
-      service: g.service,
-      floor: g.floor,
-      sort: 'rank', // 売れ筋順
-      hits: String(hits),
-      ...(g.keyword ? { keyword: g.keyword } : {}),
-    });
-    (r.items || []).forEach((it, i) => {
+    let got = 0;
+    for (let offset = 1; got < target; offset += 100) {
+      const hits = Math.min(100, target - got);
+      const r = await call('ItemList', {
+        site: dmm.site,
+        service: g.service,
+        floor: g.floor,
+        sort: 'rank', // 売れ筋順
+        hits: String(hits),
+        offset: String(offset),
+        ...(g.keyword ? { keyword: g.keyword } : {}),
+      });
+      const items = r.items || [];
+      if (!items.length) break;
+      items.forEach((it, i) => {
       const id = it.content_id;
       if (!id) return;
       const existing = books.get(id);
       if (existing) {
         if (!existing.genres.includes(g.id)) existing.genres.push(g.id);
-        existing.rank[g.id] = i + 1;
+        existing.rank[g.id] = offset + i;
         return;
       }
       const price = Number(String(it.prices?.price ?? '').replace(/[^\d]/g, '')) || null;
@@ -120,10 +127,14 @@ for (const g of dmm.genres) {
         tags: Array.isArray(it.iteminfo?.genre) ? it.iteminfo.genre.map((x) => x.name).filter(Boolean) : [],
         series: (it.iteminfo?.series || []).map((x) => ({ id: String(x.id), name: x.name })).find((x) => x.name) || null,
         genres: [g.id],
-        rank: { [g.id]: i + 1 },
+        rank: { [g.id]: offset + i },
       });
-    });
-    console.log(`${g.label}: ${r.items?.length ?? 0}件`);
+      });
+      got += items.length;
+      if (items.length < hits) break;
+      await sleep(1000);
+    }
+    console.log(`${g.label}: ${got}件`);
   } catch (e) {
     console.error(`${g.label} 失敗: ${e.message}`);
   }

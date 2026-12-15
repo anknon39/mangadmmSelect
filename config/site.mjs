@@ -29,7 +29,7 @@ export const sisters = [];
 export const dmm = {
   site: 'DMM.com',
   storeName: 'DMMブックス',
-  hitsPerGenre: 100,
+  hitsPerGenre: 300,
   // 広告リンク用のアフィリエイトID（登録サイトごとに発行される。末尾 -001 など）。
   // API検索用の -990 系はリンクには使えないので、必ずこちらを入れる。
   linkAffiliateId: '',
