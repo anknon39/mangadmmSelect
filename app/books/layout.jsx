@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { site, genres, sisters } from '../../config/site.mjs';
 import { updatedAt, isSample, builtAt } from '../../lib/books';
-import { preReleaseBooks } from '../../lib/books';
+import { preReleaseBooks, allSeries } from '../../lib/books';
 
 // /books/ 以下は未確認のうちは年齢確認パネルで覆う（中身はHTMLに残す）
 export default function BooksLayout({ children }) {
@@ -20,6 +20,9 @@ export default function BooksLayout({ children }) {
           <Link href="/books/new/">新着</Link>
           {preReleaseBooks().length > 0 && (
             <Link href="/books/pre-release/">先行配信</Link>
+          )}
+          {allSeries().length > 0 && (
+            <Link href="/books/series/">シリーズ別</Link>
           )}
           <Link href="/books/tag/">タグ別ランキング</Link>
           <Link href="/books/blog/">ブログ</Link>
