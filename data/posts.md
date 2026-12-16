@@ -20,13 +20,13 @@ https://mangadmmselect.pages.dev/books/sample2/
 ```
 - ストアへの直リンク（サイトを経由させない場合）：https://book.dmm.com/
 
-## 2. 新作　（124 / 280 文字）
+## 2. 新作　（120 / 280 文字）
 ```
-【新作 コミック 1位】サンプル作品A
-作者A
+【新作 ビジネス・実用 1位】サンプル作品C
+作者C
 2026年12月1日 配信　660円　★4.2（12件）
-#ファンタジー #冒険
-https://mangadmmselect.pages.dev/books/sample1/
+#自己啓発
+https://mangadmmselect.pages.dev/books/sample3/
 ```
 - ストアへの直リンク（サイトを経由させない場合）：https://book.dmm.com/
 
